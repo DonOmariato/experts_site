@@ -1,0 +1,411 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home | Iron Experts{% endblock %}
+{% block content %}
+<main class="main">
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+      <div class="hero-wrapper">
+        <div class="row g-4">
+
+          <div class="col-lg-7">
+            <div class="hero-content" data-aos="zoom-in" data-aos-delay="200">
+              <div class="content-header">
+
+                <h1>Shaping the Future of Steel Excellence Through Innovation, Sustainability, and Precision
+                  Engineering</h1>
+                <p>To be the leading provider of innovative, sustainable, and precision-engineered steel solutions,
+                  setting the benchmark for quality and reliability in every project we deliver.</p>
+              </div>
+
+            </div>
+          </div><!-- End Hero Content -->
+
+          <div class="col-lg-5">
+            <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">
+              <div class="visual-container">
+                <div class="featured-property">
+                  <img src="{% static 'img\image1.jpeg'%}" alt="Featured Property" class="img-fluid">
+
+                </div>
+
+                <div class="overlay-images">
+                  <div class="overlay-img overlay-1">
+                    <img src="{% static 'img\2022_06_26_12_55_IMG_5197.JPG'%}" alt="Interior View" class="img-fluid">
+                  </div>
+                  <div class="overlay-img overlay-2">
+                    <img src="{% static 'img\2022_03_05_21_30_IMG_0714.JPG'%}" alt="Exterior View" class="img-fluid">
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+          </div><!-- End Hero Visual -->
+
+        </div>
+      </div>
+
+    </div>
+
+  </section><!-- /Hero Section -->
+
+  <!-- Home About Section -->
+  <section id="home-about" class="home-about section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+      <div class="row gy-5">
+
+        <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="200">
+          <div class="image-gallery">
+            <div class="primary-image">
+              <img src="{% static 'img\image6.jpeg'%}" alt="Modern Property" class="img-fluid">
+              <div class="experience-badge">
+                <div class="badge-content">
+                  <div class="number"><span data-purecounter-start="0" data-purecounter-end="6"
+                      data-purecounter-duration="1" class="purecounter"></span>+</div>
+                  <div class="text">Years<br>Experience</div>
+                </div>
+              </div>
+            </div>
+            <div class="secondary-image">
+              <img src="{% static 'img\image5.JPG'%}" alt="Luxury Interior" class="img-fluid">
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7" data-aos="fade-left" data-aos-delay="300">
+          <div class="content">
+            <div class="section-header">
+              <span class="section-label">About Our Company</span>
+              <h2>Shaping the Future with Steel: Light, Smart, and Strong</h2>
+            </div>
+
+            <p>At Iron Experts, we specialize in delivering high-quality structural steel design and fabrication, as
+              well as precision-engineered light gauge steel solutions. With a strong focus on innovation, durability,
+              and attention to detail, we provide end-to-end services from concept to installation. Our experienced
+              team is committed to meeting the highest industry standards, ensuring every project is built to last.
+            </p>
+
+            <div class="action-section">
+              <a href="about.html" class="btn-cta">
+                <span>Discover Our Story</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+              <div class="contact-info">
+                <div class="contact-icon">
+                  <i class="bi bi-telephone"></i>
+                </div>
+                <div class="contact-details">
+                  <span>Call us today</span>
+                  <strong>+962780325282</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section><!-- /Home About Section -->
+
+  <!-- Featured Properties Section -->
+  <section id="featured-properties" class="featured-properties section">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Our Recent Projects</h2>
+      <p>Highlighting the projects that define our expertise and passion.</p>
+    </div><!-- End Section Title -->
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+      <div class="row gy-5">
+
+        <div class="col-lg-8">
+          <div class="featured-property-main" data-aos="zoom-in" data-aos-delay="200">
+            {% if latestProjects.light_gauge %}
+            <div class="property-hero">
+              <img src="{{ latestProjects.light_gauge.images.all.0.image.url }}"
+                alt="{{ latestProjects.light_gauge.name }}" class="img-fluid">
+            </div>
+            <div class="property-hero-content">
+              <div class="property-header">
+                <div class="property-info">
+                  <h2><a href="{% url 'projectDetail' latestProjects.light_gauge.id %}">
+                      {{ latestProjects.light_gauge.name }}</a></h2>
+                  <div class="property-address">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    <span>{{ latestProjects.light_gauge.location }}</span>
+                  </div>
+                </div>
+                <div class="property-price-main">Light Gauge Steel</div>
+              </div>
+              {% else %}
+              <div class="property-hero">
+                <img src="{% static 'img\image6.jpeg'%}" alt="Luxury Estate" class="img-fluid">
+              </div>
+              <div class="property-hero-content">
+                <div class="property-header">
+                  <div class="property-info">
+                    <h2><a href="property-details.html">Light Gauge Steel</a></h2>
+                    <div class="property-address">
+                      <i class="bi bi-geo-alt-fill"></i>
+                      <span>jordan-aqapa</span>
+                    </div>
+                  </div>
+                  <div class="property-price-main">steel structural</div>
+                </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="properties-sidebar">
+              <div class="sidebar-property-card" data-aos="fade-left" data-aos-delay="300">
+                {% if latestProjects.structural %}
+                <div class="sidebar-property-image">
+                  <img src="{{ latestProjects.structural.images.all.0.image.url }}"
+                    alt="{{ latestProjects.structural.name }}" class="img-fluid">
+                  <div class="sidebar-property-badge hot">Structural</div>
+                </div>
+                <div class="sidebar-property-content">
+                  <h4><a href="{% url 'projectDetail' latestProjects.structural.id %}">
+                      {{ latestProjects.structural.name }}</a></h4>
+                  <div class="sidebar-location">
+                    <i class="bi bi-pin-map"></i>
+                    <span>{{ latestProjects.structural.location }}</span>
+                  </div>
+                  {% else %}
+                  <div class="sidebar-property-image">
+                    <img src="{% static 'img/real-estate/property-exterior-1.webp'%}" alt="Modern Condo"
+                      class="img-fluid">
+                    <div class="sidebar-property-badge hot">steel structural</div>
+                  </div>
+                  <div class="sidebar-property-content">
+                    <h4><a href="property-details.html">Contemporary Downtown Condo</a></h4>
+                    <div class="sidebar-location">
+                      <i class="bi bi-pin-map"></i>
+                      <span>Seattle, WA 98101</span>
+                    </div>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <div class="sidebar-property-card" data-aos="fade-left" data-aos-delay="400">
+                  {% if latestProjects.pre_engineered %}
+                  <div class="sidebar-property-image">
+                    <img src="{{ latestProjects.pre_engineered.images.all.0.image.url }}"
+                      alt="{{ latestProjects.pre_engineered.name }}" class="img-fluid">
+                    <div class="sidebar-property-badge new">Pre Engineered</div>
+                  </div>
+                  <div class="sidebar-property-content">
+                    <h4><a href="{% url 'projectDetail' latestProjects.pre_engineered.id %}">
+                        {{ latestProjects.pre_engineered.name }}</a></h4>
+                    <div class="sidebar-location">
+                      <i class="bi bi-pin-map"></i>
+                      <span>{{ latestProjects.pre_engineered.location }}</span>
+                    </div>
+                    {% else %}
+                    <div class="sidebar-property-image">
+                      <img src="{% static 'img/real-estate/property-exterior-9.webp'%}" alt="Family Home"
+                        class="img-fluid">
+                      <div class="sidebar-property-badge new">steel structural</div>
+                    </div>
+                    <div class="sidebar-property-content">
+                      <h4><a href="property-details.html">Elegant Family Residence</a></h4>
+                      <div class="sidebar-location">
+                        <i class="bi bi-pin-map"></i>
+                        <span>jordan-aqapa</span>
+                      </div>
+                      {% endif %}
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+  </section><!-- /Featured Properties Section -->
+
+  <!-- Featured Services Section -->
+  <section id="featured-services" class="featured-services section">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Featured Services</h2>
+      <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+    </div><!-- End Section Title -->
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+      <div class="row g-4">
+
+        <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="bi bi-search"></i>
+            </div>
+            <div class="service-info">
+              <h3><a href="service-details.html">structural steel</a></h3>
+              <p>Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est
+                laborum</p>
+              <ul class="service-highlights">
+                <li><i class="bi bi-check-circle-fill"></i> Comprehensive Listings</li>
+                <li><i class="bi bi-check-circle-fill"></i> Advanced Filtering</li>
+                <li><i class="bi bi-check-circle-fill"></i> Virtual Tours</li>
+              </ul>
+              <a href="service-details.html" class="service-link">
+                <span>Explore Now</span>
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+            <div class="service-visual">
+              <img src="{% static 'img\imag7.jpeg'%}" class="img-fluid" alt="Property Search" loading="lazy">
+            </div>
+          </div>
+        </div><!-- End Service Item -->
+
+        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="bi bi-search"></i>
+            </div>
+            <div class="service-info">
+              <h3><a href="service-details.html">Lighat gauge steel</a></h3>
+              <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium
+                totam rem aperiam</p>
+              <ul class="service-highlights">
+                <li><i class="bi bi-check-circle-fill"></i> Market Analysis</li>
+                <li><i class="bi bi-check-circle-fill"></i> Comparative Reports</li>
+                <li><i class="bi bi-check-circle-fill"></i> Investment Insights</li>
+              </ul>
+              <a href="service-details.html" class="service-link">
+                <span>Get Valuation</span>
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+            <div class="service-visual">
+              <img src="{% static 'img\image8.jpeg'%}" class="img-fluid" alt="Property Valuation" loading="lazy">
+            </div>
+          </div>
+        </div><!-- End Service Item -->
+
+      </div>
+
+      <div class="row g-4 mt-4">
+
+        <div class="col-lg-6" data-aos="fade-right" data-aos-delay="400">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="bi bi-search"></i>
+            </div>
+            <div class="service-info">
+              <h3><a href="service-details.html">Pre engineered buildings</a></h3>
+              <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum
+                deleniti atque</p>
+              <ul class="service-highlights">
+                <li><i class="bi bi-check-circle-fill"></i> Tenant Matching</li>
+                <li><i class="bi bi-check-circle-fill"></i> Lease Management</li>
+                <li><i class="bi bi-check-circle-fill"></i> Property Maintenance</li>
+              </ul>
+              <a href="service-details.html" class="service-link">
+                <span>Start Renting</span>
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+            <div class="service-visual">
+              <img src="{% static 'img\image9.JPG'%}" class="img-fluid" alt="Property Rental" loading="lazy">
+            </div>
+          </div>
+        </div><!-- End Service Item -->
+
+        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="500">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="bi bi-search"></i>
+            </div>
+            <div class="service-info">
+              <h3><a href="service-details.html">Engineering Consultancy</a></h3>
+              <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit sed quia consequuntur
+                magni dolores eos</p>
+              <ul class="service-highlights">
+                <li><i class="bi bi-check-circle-fill"></i> Portfolio Planning</li>
+                <li><i class="bi bi-check-circle-fill"></i> Risk Assessment</li>
+                <li><i class="bi bi-check-circle-fill"></i> Market Forecasting</li>
+              </ul>
+              <a href="service-details.html" class="service-link">
+                <span>Learn More</span>
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+            <div class="service-visual">
+              <img src="{% static 'img/real-estate/property-exterior-4.webp'%}" class="img-fluid"
+                alt="Investment Advisory" loading="lazy">
+            </div>
+          </div>
+        </div><!-- End Service Item -->
+      </div>
+    </div>
+
+  </section><!-- /Featured Services Section -->
+
+
+
+
+
+
+
+  <!-- Call To Action Section -->
+  <section class="call-to-action-1 call-to-action section" id="call-to-action">
+    <div class="cta-bg" style="background-image:  static url('img/real-estate/showcase-3.webp');"></div>
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+      <div class="row justify-content-center">
+        <div class="col-xl-6 col-lg-8">
+
+          <div class="cta-content text-center">
+            <h2>Need Help Finding Your Dream Property?</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+              dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+
+            <div class="cta-buttons">
+              <a href="#" class="btn btn-primary">Contact Us Today</a>
+              <a href="#" class="btn btn-outline">Schedule a Call</a>
+            </div>
+
+            <div class="cta-features">
+              <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
+                <i class="bi bi-telephone-fill"></i>
+                <span>Free Consultation</span>
+              </div>
+              <div class="feature-item" data-aos="fade-up" data-aos-delay="250">
+                <i class="bi bi-clock-fill"></i>
+                <span>24/7 Support</span>
+              </div>
+              <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
+                <i class="bi bi-shield-check-fill"></i>
+                <span>Trusted Experts</span>
+              </div>
+            </div>
+
+          </div><!-- End CTA Content -->
+
+        </div>
+      </div>
+
+    </div>
+  </section><!-- /Call To Action Section -->
+
+
+
+</main>
+{% endblock %}
